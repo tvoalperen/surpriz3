@@ -105,22 +105,21 @@
         <video id="bouquet-video" src="lily_bouquet.mp4" loop muted playsinline webkit-playsinline preload="auto"></video>
     </div>
     
-    <div id="surprise-msg" class="message">Senin için kodlandı... 🌸</div>
+    <div id="surprise-msg" class="message">En Özel Kişiye Özenle Hazırlandı..🌸</div>
+
+    <audio id="bg-music" src="muzik.mp3" loop preload="auto"></audio>
 
     <script>
         const video = document.getElementById('bouquet-video');
+        const music = document.getElementById('bg-music');
         const overlay = document.getElementById('start-overlay');
         const msg = document.getElementById('surprise-msg');
 
-        window.addEventListener('load', () => {
-            video.play().then(() => {
-                overlay.classList.add('hidden');
-                msg.classList.add('show');
-            }).catch(() => {});
-        });
-
         function startSurprise() {
             video.play();
+            music.volume = 0.7;
+            music.play().catch(() => {});
+            
             overlay.classList.add('hidden');
             msg.classList.add('show');
         }
